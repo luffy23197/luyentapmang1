@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>Mảng a (10 số): <input id="a" style="width:360px" value="1,2,3,4,5,6,7,8,9,10"></p>
+<p>Mảng b (10 số): <input id="b" style="width:360px" value="11,12,13,14,15,16,17,18,19,20"></p>
+<button id="run">Tạo mảng c = b + a</button>
+<pre id="kq"></pre>
+<script>
+    let toArray10 = (str) => {
+        let arr = str.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n)).slice(0,10);
+        while (arr.length < 10) arr.push(0); // đệm 0 nếu thiếu
+        return arr;
+    };
+    document.getElementById('run').onclick = () => {
+        let a = toArray10(document.getElementById('a').value);
+        let b = toArray10(document.getElementById('b').value);
+
+        // c gồm 20 phần tử: nối b rồi a
+        let c = b.concat(a);
+
+        document.getElementById('kq').textContent =
+            `a (${a.length}): ${a.join(', ')}
+b (${b.length}): ${b.join(', ')}
+c = b + a (${c.length}): ${c.join(', ')}`;
+    };
+</script>
+</body>
+</html>

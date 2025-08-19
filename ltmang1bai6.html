@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input id="arr" style="width:360px"
+       value="5,12,9,10,25,3,14,7,30,1" />
+<input id="v" placeholder="Nhập V" value="14">
+<button id="run">Kiểm tra</button>
+<pre id="kq"></pre>
+
+<script>
+    document.getElementById('run').onclick = () => {
+        let a = document.getElementById('arr').value
+            .split(',').map(s => Number(s.trim()))
+            .filter(n => !Number.isNaN(n)); // mặc định 10 số
+        let V = Number(document.getElementById('v').value.trim());
+
+        let kq = a.includes(V) ? "V is in the array" : "V is not in the array";
+        document.getElementById('kq').textContent = kq;
+    };
+</script>
+</body>
+</html>

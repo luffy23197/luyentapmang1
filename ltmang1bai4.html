@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <input id="inp" style="width:320px"
+           placeholder="Nhập số, cách nhau bằng dấu phẩy (vd: 1,2,3,4,5)">
+        <button id="run">Đảo ngược</button>
+        <pre id="kq"></pre>
+        <script>
+            let btn = document.getElementById('run');
+            btn.onclick = () => {
+            let raw = document.getElementById('inp').value.trim();
+            let a = raw
+            ? raw.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n))
+            : [5, 12, 9, 10, 25, 3, 14, 7, 30, 1];
+            let b = [...a].reverse();
+            document.getElementById('kq').textContent =
+            `Mảng ban đầu: ${a.join(', ')}
+Sau khi đảo:  ${b.join(', ')}`;
+        };
+</script>
+</body>
+</html>

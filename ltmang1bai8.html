@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input id="arr" style="width:360px" value="5,12,9,10,25,3,14,7,30,1">
+<button id="run">Sắp xếp giảm dần</button>
+<pre id="kq"></pre>
+<script>
+    document.getElementById('run').onclick = () => {
+        let a = document.getElementById('arr').value
+            .split(',').map(s => Number(s.trim()))
+            .filter(n => !Number.isNaN(n)).slice(0, 10);
+        a.sort((x, y) => y - x);
+        document.getElementById('kq').textContent = a.join(', ');
+    };
+</script>
+</body>
+</html>

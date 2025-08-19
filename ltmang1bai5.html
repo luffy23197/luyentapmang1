@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input id="inp" style="width:340px"
+       placeholder="Nhập số cách nhau bởi dấu phẩy (vd: -5, 3, 0, -2, 7)">
+<button id="run">Đếm số âm</button>
+<pre id="kq"></pre>
+<script>
+    document.getElementById('run').onclick = () => {
+        let raw = document.getElementById('inp').value.trim();
+        let a = raw
+            ? raw.split(',').map(s => Number(s.trim())).filter(n => !Number.isNaN(n))
+            : [-5, 12, -9, 0, -1, 7];
+        let dem = 0;
+        for (let x of a) if (x < 0) dem++;
+        document.getElementById('kq').textContent =
+            `Mảng: ${a.join(', ')}
+Số nguyên âm: ${dem}`;
+    };
+</script>
+</body>
+</html>

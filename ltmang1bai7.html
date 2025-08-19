@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<input id="arr" style="width:360px"
+       value="5,12,9,10,25,3,14,7,30,1">
+<input id="v" value="14">
+<button id="run">Xóa V nếu có</button>
+<pre id="kq"></pre>
+<script>
+    document.getElementById('run').onclick = () => {
+        let a = document.getElementById('arr').value
+            .split(',').map(s => Number(s.trim()))
+            .filter(n => !Number.isNaN(n)).slice(0,10);
+        let V = Number(document.getElementById('v').value.trim());
+        let banDau = [...a];
+        let found = false;
+        for (let i = 0; i < a.length; i++) {
+            if (a[i] === V) {
+                found = true;
+                for (let j = i; j < a.length - 1; j++) a[j] = a[j + 1];
+                a[a.length - 1] = 0;
+                i--; //
+            }
+        }
+        document.getElementById('kq').textContent =
+            `Mảng ban đầu: ${banDau.join(', ')}
+V = ${V}
+${found ? 'ĐÃ XÓA mọi V.' : 'Không có V trong mảng.'}
+Kết quả:    ${a.join(', ')}`;
+    };
+</script>
+</body>
+</html>

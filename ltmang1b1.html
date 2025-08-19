@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<pre id="kq"></pre>
+<script>
+    let a = [5, 12, 9, 10, 25, 3, 14, 7, 30, 1];
+    let dem = 0;
+    for (let x of a) {
+        if (x >= 10) dem++;
+    }
+    document.getElementById('kq').textContent =
+        `Mảng: ${a.join(', ')}\nCó ${dem} số nguyên ≥ 10`;
+</script>
+</body>
+</html>
